@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "class": {
+      "kind": "text"
+    },
+    "copy_issued": {
+      "kind": "bool"
+    },
+    "effective_at": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "locator": {
+      "kind": "text"
+    },
+    "purpose": {
+      "kind": "words"
+    },
+    "retired_at": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    }
+  },
+  "market": "finance",
+  "title": "票据档案调阅答疑"
+}

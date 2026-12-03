@@ -1,0 +1,387 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {
+        "roles": [
+          "reviewer"
+        ]
+      },
+      "event": "service-change",
+      "kind": "access",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "纸质 凭证 调阅",
+      "term": "原票怎么拿"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "纸质 凭证 调阅 复核",
+      "term": "原票怎么拿"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "报账联调阅条款复核",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "CLAUSE_CITED"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "报账联调阅条款",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "留存联只对年度稽核开放。纸质凭证调阅不得复制稽核留存联。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "stub",
+          "copy_issued": false,
+          "effective_at": 1796176300,
+          "locator": "卷9/第1条",
+          "purpose": [
+            "audit"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "稽核专阅条款",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "报账联调阅条款待生效",
+        "market": "finance",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "留存联只对年度稽核开放。纸质凭证调阅不得复制稽核留存联。",
+        "closes": 1796176740,
+        "fields": {
+          "class": "stub",
+          "copy_issued": false,
+          "effective_at": 1796176300,
+          "locator": "卷9/第1条",
+          "purpose": [
+            "audit"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "稽核专阅条款旧档",
+        "market": "finance",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "class": "stub",
+          "copy_issued": false,
+          "effective_at": 1796176300,
+          "locator": "卷9/第1条",
+          "purpose": [
+            "audit"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "报账联调阅条款",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "报账联调阅条款",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "纸质付款凭证的报账联由档案室保存。调阅原件须出示经办授权和付款编号。副本加盖档案专用章后签收。",
+        "closes": 1796205600,
+        "fields": {
+          "class": "original",
+          "copy_issued": true,
+          "effective_at": 1796176300,
+          "locator": "卷7/第3条",
+          "purpose": [
+            "audit",
+            "expense"
+          ],
+          "retired_at": 1796181800
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "finance",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "纸质",
+          "凭证",
+          "调阅"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "class": "original",
+      "copies": true,
+      "max_clauses": 2,
+      "purpose": "expense"
+    },
+    "limit": 6,
+    "query": "问 原票怎么拿",
+    "request": "replay-normal"
+  }
+}
