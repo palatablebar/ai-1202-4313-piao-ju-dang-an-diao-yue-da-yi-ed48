@@ -13,6 +13,7 @@ class ServiceResult:
     allowed: tuple[Decision, ...]
     withheld: tuple[Decision, ...]
     review: dict
+    quote_budget: int | None = None
 
 
 def decide(retrieval, live, frame, intent):
@@ -32,4 +33,5 @@ def decide(retrieval, live, frame, intent):
     allowed = tuple(replace(entry,details={**entry.details,**custody_window(entry.hit,requirements,frame)})
                     for entry in evaluated if entry.eligible)
     withheld = tuple(entry for entry in evaluated if not entry.eligible)
-    return ServiceResult(retrieval.edition, live.sequence, allowed, withheld, filing_disposition(requirements,allowed,withheld))
+    return ServiceResult(retrieval.edition, live.sequence, allowed, withheld, filing_disposition(requirements,allowed,withheld),
+                         requirements.quote_budget)

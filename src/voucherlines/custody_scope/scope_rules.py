@@ -5,6 +5,7 @@ from .contracts import allow, refuse
 
 
 SENTENCE = re.compile(r'[^。！？；\n]+[。！？；]?')
+EXCEPTION = re.compile(r'不得|不准|除外|例外|但书|禁止|不适用|另有规定')
 
 
 def annotate(body, selector, max_items):
@@ -22,6 +23,49 @@ def annotate(body, selector, max_items):
             for _, left, right, terms in sorted(ranked, key=lambda row: row[1])]
 
 
+def _sentence_spans(body):
+    spans = []
+    for sentence in SENTENCE.finditer(body):
+        line = sentence.group()
+        left = sentence.start() + len(line) - len(line.lstrip())
+        right = sentence.end() - (len(line) - len(line.rstrip()))
+        if right > left:
+            spans.append((left, right))
+    return spans
+
+
+def attach_adjacent_exceptions(body, anchors, copies_requested):
+    """A copy permission only stays correct with its neighbouring restriction.
+
+    When the clerk asks whether copies may be issued, each cited permission
+    sentence is delivered together with the adjacent exception sentence as one
+    indivisible unit. The exception is dropped as a whole only when the sheet
+    budget cannot fit it; a permission sentence is never quoted on its own while
+    its exception is silently omitted.
+    """
+    if not copies_requested or not anchors:
+        return anchors
+    chosen = {(item['start'], item['end']) for item in anchors}
+    spans = _sentence_spans(body)
+    additions = []
+    for item in anchors:
+        position = next((index for index, span in enumerate(spans) if span == (item['start'], item['end'])), None)
+        if position is None:
+            continue
+        for neighbour in (position - 1, position + 1):
+            if not 0 <= neighbour < len(spans):
+                continue
+            left, right = spans[neighbour]
+            text = body[left:right]
+            if (left, right) in chosen or not EXCEPTION.search(text):
+                continue
+            chosen.add((left, right))
+            additions.append({'start': left, 'end': right, 'text': text,
+                              'terms': [], 'role': 'adjacent_exception',
+                              'paired_with': item['start']})
+    return sorted((anchors + tuple(additions)), key=lambda passage: passage['start'])
+
+
 def evaluate(hits, request, frame, states, intent):
     cited, silent = [], []
     for hit in hits:
@@ -37,6 +81,7 @@ def evaluate(hits, request, frame, states, intent):
         if not anchors:
             silent.append(refuse(hit, 'NO_EXACT_PASSAGE'))
             continue
+        anchors = attach_adjacent_exceptions(document['body'], tuple(anchors), request.copies)
         for anchor in anchors:
             anchor.update(document=document['key'], locator=rule['locator'], revision=document['revision'])
         coverage = len({term for passage in anchors for term in passage['terms']})/max(1,len(intent.positive))

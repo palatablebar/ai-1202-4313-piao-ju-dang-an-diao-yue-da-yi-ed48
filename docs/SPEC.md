@@ -27,6 +27,9 @@
 | `purpose` | 字符串 | `"expense"` |
 | `max_clauses` | 整数 | `2` |
 | `copies` | 布尔 | `true` |
+| `quote_budget` | 整数（可省略，1 至 16000） | `120` |
+
+`max_clauses` 限制单份来源内摘出的命中句数；`quote_budget` 按**整单**给出引文总字数预算。预算只按整句（含相邻例外组）取舍，从不截断原句；超预算时整组弃用，被弃句数计入 `metrics.sentences_omitted_for_budget`，实际出具字数计入 `metrics.budgeted_characters`。当 `copies=true` 时，每条复印许可命中句会把相邻的限制/例外句（含“不得、除外、但书、禁止”等）作为不可拆分的一组随附，避免只引许可、漏引例外而错发副本。
 
 查询也接受 ` 档类=值`，可直接提供 `class`。同一字段在两处给值时必须一致。
 

@@ -10,9 +10,9 @@
 | M2 | 在线发布 | 事务提交当前索引、词典与授权指纹。撤回与收紧授权跨回滚保留。 | `src/voucherlines/ordinance_editions/service.py`、`src/voucherlines/ordinance_editions/reconcile.py` | `tests/test_edition.py` |
 | M3 | 查询理解 | 按生效窗口解读词典，以原文字符区间提供改写证据。 | `src/voucherlines/filing_dialogue/service.py`、`src/voucherlines/filing_dialogue/rewrite.py` | `tests/test_query.py` |
 | M4 | 多路检索 | 先检验可见范围，再融合文本倒排与第二条检索路径。 | `src/voucherlines/clause_concordance/service.py`、`src/voucherlines/clause_concordance/postings.py` | `tests/test_recall.py` |
-| M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。 | `src/voucherlines/custody_scope/service.py`、`src/voucherlines/custody_scope/scope_rules.py` | `tests/test_policy.py` |
+| M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值；复印请求随附相邻例外句。 | `src/voucherlines/custody_scope/service.py`、`src/voucherlines/custody_scope/scope_rules.py` | `tests/test_policy.py`、`tests/test_citation_budget.py` |
 | M6 | 线上事件 | 把停用、授权、观测和预约事件绑定在对象修订与生效时刻上。 | `src/voucherlines/access_revocations/service.py`、`src/voucherlines/access_revocations/fold.py` | `tests/test_events.py` |
-| M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/voucherlines/quotation_sheet/service.py`、`src/voucherlines/quotation_sheet/present.py` | `tests/test_receipt.py` |
+| M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据；按整单字数预算整句取舍。 | `src/voucherlines/quotation_sheet/service.py`、`src/voucherlines/quotation_sheet/present.py` | `tests/test_receipt.py`、`tests/test_citation_budget.py` |
 
 ## 运行约束与回归验证
 
@@ -28,5 +28,7 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/voucherlines/clause_concordance/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/voucherlines/quotation_sheet/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/voucherlines/ordinance_editions/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| TRAP-56 | 只引复印许可而漏引相邻例外，导致错发副本 | 复印请求把许可句与相邻例外句绑定为不可拆分组随附 | `src/voucherlines/custody_scope/scope_rules.py` | `tests/test_citation_budget.py::TestAdjacentException::test_copy_request_carries_the_adjacent_exception` |
+| TRAP-57 | 整单字数超预算时把原句截断 | 按整句（含例外组）整体取舍，引文起止仍与原文逐字对齐 | `src/voucherlines/quotation_sheet/present.py` | `tests/test_citation_budget.py::TestQuoteBudget::test_over_budget_drops_whole_sentences_never_truncates` |
 
 变动的完整示例在 `sample_data/voucher-register.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。
